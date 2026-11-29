@@ -1,0 +1,253 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Mukta', 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+  
+  .font-marathi-serif {
+    font-family: 'Noto Serif Devanagari', serif;
+  }
+}
+
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 8mm 10mm 8mm 10mm;
+  }
+  
+  html, body {
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 100% !important;
+    background-color: white !important;
+    color: black !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+    overflow: visible !important;
+  }
+  
+  .no-print {
+    display: none !important;
+  }
+  
+  .print-only {
+    display: block !important;
+  }
+
+  .print-container {
+    width: 100% !important;
+    max-width: 100% !important;
+    min-height: auto !important;
+    max-height: 275mm !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    page-break-after: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+  }
+
+  /* Isolated single-page / clean A4 print mode for Cash Menu (रोख रक्कम मेनू) */
+  @page cash-menu-a4 {
+    size: A4 portrait;
+    margin: 5mm 6mm 5mm 6mm;
+  }
+
+  html:has(body.printing-cash-menu),
+  body.printing-cash-menu {
+    width: 198mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  body.printing-cash-menu #root {
+    display: none !important;
+  }
+
+  body.printing-cash-menu #cash-menu-print-portal {
+    page: cash-menu-a4;
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 198mm !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.printing-cash-menu .cash-menu-print-backdrop {
+    position: static !important;
+    display: block !important;
+    background: white !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  body.printing-cash-menu .cash-menu-print-dialog {
+    position: static !important;
+    display: block !important;
+    width: 198mm !important;
+    max-width: 198mm !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  body.printing-cash-menu .cash-menu-print-scroll {
+    position: static !important;
+    overflow: visible !important;
+    height: auto !important;
+    max-height: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: white !important;
+  }
+
+  body.printing-cash-menu .cash-menu-a4-frame {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 196mm !important;
+  }
+
+  body.printing-cash-menu.cash-menu-fit-one-page .cash-menu-a4-frame {
+    height: 278mm !important;
+    max-height: 278mm !important;
+    overflow: hidden !important;
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  /* Isolated multi-page A4 print mode for Bachat Gat Projected Collection PDF */
+  html:has(body.printing-bg-projected),
+  body.printing-bg-projected {
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  body.printing-bg-projected #root {
+    display: none !important;
+  }
+
+  body.printing-bg-projected #bachat-gat-projected-pdf-portal {
+    display: block !important;
+    position: static !important;
+    inset: auto !important;
+    width: 210mm !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  body.printing-bg-projected .bg-proj-backdrop,
+  body.printing-bg-projected .bg-proj-dialog,
+  body.printing-bg-projected .bg-proj-scroll {
+    position: static !important;
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  body.printing-bg-projected .bg-projected-a4-page {
+    box-shadow: none !important;
+    border: none !important;
+    margin: 0 auto !important;
+    width: 196mm !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  body.printing-bg-projected .bg-projected-a4-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+
+  /* Isolated multi-page A4 print mode for All Members Passbook Print */
+  html:has(body.printing-bg-all-members),
+  body.printing-bg-all-members {
+    width: 210mm !important;
+    height: auto !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  body.printing-bg-all-members #root,
+  body.printing-bg-all-members #bachat-gat-all-members-modal-portal {
+    display: none !important;
+  }
+
+  body.printing-bg-all-members #bachat-gat-all-members-print-portal {
+    display: block !important;
+    position: static !important;
+    width: 210mm !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: white !important;
+    overflow: visible !important;
+  }
+
+  body.printing-bg-all-members .bg-all-members-print-page {
+    display: block !important;
+    width: 200mm !important;
+    height: auto !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    break-after: page;
+    page-break-after: always;
+  }
+
+  body.printing-bg-all-members .bg-all-members-print-page:last-child {
+    break-after: auto;
+    page-break-after: auto;
+  }
+}
+
+@media screen {
+  .print-only,
+  #bachat-gat-all-members-print-portal {
+    display: none !important;
+  }
+}
+
